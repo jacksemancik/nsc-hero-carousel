@@ -1,6 +1,6 @@
 {% # Loop to define all hero slides %}
 {% for i in (1..6) %}
-	{%- liquid
+	{% liquid
 	# Creates a temporary key to reference the settings in the schema, based on the number of the iteration
 	assign image_key = "image_" | append: i
 	assign display_key = "image_display_" | append: i
@@ -13,17 +13,18 @@
 	assign slide_class = "hero-carousel-image-" | append: i
 	assign wrapper_class = "carousel-content-wrapper-" | append: i
 	assign button_class = "hero-button-" | append: i
+    assign heading_class = "heading-" | append: i
 
-	assign display = section.settings.[display_key]
-	-%}
+	assign display = section.settings[display_key]
+	%}
 	# Checks to ensure that the image is set to be displayed in the schema settings
 	# If display is set to "on", then assigns the specific setting references based on the current key	
 	{% if display == "on" %}
-		{% assign slide_image = section.settings.[image_key] %}
-		{% assign slide_url = section.settings.[url_key] %}
-		{% assign slide_link_text = section.settings.[link_key] %}
-		{% assign slide_alignment = section.settings.[alignment_key] %}
-		{% assign slide_heading = section.settings.[heading_key] %}
+		{% assign slide_image = section.settings[image_key] %}
+		{% assign slide_url = section.settings[url_key] %}
+		{% assign slide_link_text = section.settings[link_key] %}
+		{% assign slide_alignment = section.settings[alignment_key] %}
+		{% assign slide_heading = section.settings[heading_key] %}
 		{% assign slide_delay = section.settings.delay %}
 		{% if slide_image != blank %}
 			{% capture slide %}
@@ -33,8 +34,8 @@
 					style="--image-url:{{ slide_image }}"
 				>
 					<div class="carousel-content-wrapper {{ wrapper_class }}">
-						<div class="carousel-content {{ heading_class }}">{{ slide_heading }}</div>
-						<a class="hero-button {{ button_class }}">{{ slide_link_text }}</a>
+						<div class="carousel-heading-content {{ heading_class }}">{{ slide_heading }}</div>
+						<a class="hero-button {{ button_class }}" href="{{ slide_url }}" style="--slide-alignment:{{ slide_alignment }};">{{ slide_link_text }}</a>
 					</div>
 				</div>
 			{% endcapture %}
@@ -67,11 +68,11 @@
 {% schema %}
 {
 	"name": "Hero Carousel",
-	"tag": "null",
+	"tag": "section",
 	"settings": [
 	{ 
 		"type": "header",
-		"content": "t:content.image_1"
+		"content": "t:settings.image_1"
 	},
 	{
 		"type": "select",
@@ -94,13 +95,13 @@
 	{
 		"type": "image_picker",
 		"id": "image_1",
-		"label": "t:options.image"
-		"visible_if": "{{ section.settings.image_display_1 == 'on' }}",
+		"label": "t:options.image",
+		"visible_if": "{{ section.settings.image_display_1 == 'on' }}"
 	},
 	{
 		"type": "text",
 		"id": "heading_1",
-		"label": "Banner Text"
+		"label": "Banner Text",
 		"default": "This is my featured image!"
 	},
 	{
@@ -110,13 +111,13 @@
 	},
 	{
 		"type": "text",
-		"id": "link_text_1"
+		"id": "link_text_1",
 		"label": "Hyperlink Text"
 	},
 	{
 		"type": "select",
 		"id": "alignment_1",
-		"label": "t:settings.direction"
+		"label": "t:settings.direction",
 		"options": [
 			{
 				"value": "column",
@@ -131,7 +132,7 @@
 	},
 	{ 
 		"type": "header",
-		"content": "t:content.image_2"
+		"content": "t:settings.image_2"
 	},
 	{
 		"type": "select",
@@ -154,24 +155,36 @@
 	{
 		"type": "image_picker",
 		"id": "image_2",
-		"label": "t:options.image"
+		"label": "t:options.image",
 		"visible_if": "{{ section.settings.image_display_2 == 'on' }}",
 	},
 	{
 		"type": "url",
-		"id": "url",
+		"id": "url_2",
 		"label": "t:settings.link"
 	},
 	{
 		"type": "text",
-		"id": "link_text",
+		"id": "link_text_2",
 		"label": "Hyperlink Text",
 		"default": "Click Here!"
 	},
-**bookmark**
 	{
-		"type": "text"
-		
+		"type": "select",
+		"id": "alignment_2",
+		"label": "t:settings.direction",
+		"options": [
+			{
+				"value": "column",
+				"label": "t:options.vertical"
+			},
+			{
+				"value": "row",
+				"label": "t:options.horizontal"
+			}
+		],
+		"default": "column"
+	},
 	{ 
 		"type": "header",
 		"content": "Image 3"
@@ -197,7 +210,7 @@
 	{
 		"type": "image_picker",
 		"id": "image_3",
-		"label": "t:options.image"
+		"label": "t:options.image",
 		"visible_if": "{{ section.settings.image_display_3 == 'on' }}",
 	},
 	{ 
@@ -225,12 +238,12 @@
 	{
 		"type": "image_picker",
 		"id": "image_4",
-		"label": "t:options.image"
+		"label": "t:options.image",
 		"visible_if": "{{ section.settings.image_display_4 == 'on' }}",
 	},
 	{ 
 		"type": "header",
-		"content": "t:content.image_5"
+		"content": "Image 5"
 	},
 	{
 		"type": "select",
@@ -253,7 +266,7 @@
 	{
 		"type": "image_picker",
 		"id": "image_5",
-		"label": "t:options.image"
+		"label": "t:options.image",
 		"visible_if": "{{ section.settings.image_display_5 == 'on' }}",
 	},
 	{ 
@@ -281,7 +294,7 @@
 	{
 		"type": "image_picker",
 		"id": "image_6",
-		"label": "t:options.image"
+		"label": "t:options.image",
 		"visible_if": "{{ section.settings.image_display_6 == 'on' }}",
 	},
 	{ 
@@ -309,7 +322,7 @@
 	{
 		"type": "image_picker",
 		"id": "image_7",
-		"label": "t:options.image"
+		"label": "t:options.image",
 		"visible_if": "{{ section.settings.image_display_7 == 'on' }}",
 	},
 	{
@@ -318,34 +331,19 @@
 	},
 	{
 		"type": "range",
-		"id": "transition_delay"
+		"id": "delay",
 		"label": "Delay Time",
-		"min": "1",
-		"max": "10",
+		"min": 1,
+		"max": 10,
 		"unit": "sec",
-		"default": "5",
-{% # This next section will be ironed out once I finish the design stage --JS %}
-{% comment %}
+		"default": 5,
+
 	},
+],
+"presets": [
 	{
-		"type": "header",
-		"content": "t:content.layout"
-	},
-	{
-		"type": "select",
-		"id": "content_direction",
-		"label": "t:settings.direction",
-		"options": [
-			{
-				"value": "column",
-				"label": "t:options.vertical"
-			},
-			{
-				"value": "row",
-				"label": "t:options.horizontal"
-			}
-		],
-		"default": "row"
-{% endcomment %}
+		"name": "Hero Carousel"
 	}
+]
+}
 {% endschema %}

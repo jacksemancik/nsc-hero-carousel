@@ -1,3 +1,4 @@
+{% assign widths = '832, 1200, 1600, 1920, 2560, 3840' %}
 {% # Loop to define all hero slides %}
 {% for i in (1..6) %}
 	{% liquid
@@ -10,15 +11,16 @@
 	assign heading_key = "heading_" | append: i
 	
 	# Assigns classes for slides and their wrappers
-	assign slide_class = "hero-carousel-image-" | append: i
+	assign slide_class = "hero-carousel-image-wrapper-" | append: i
 	assign wrapper_class = "carousel-content-wrapper-" | append: i
 	assign button_class = "hero-button-" | append: i
     assign heading_class = "heading-" | append: i
+	assign data_test_id = "hero_carousel_image_" | append: i
 
 	assign display = section.settings[display_key]
 	%}
-	# Checks to ensure that the image is set to be displayed in the schema settings
-	# If display is set to "on", then assigns the specific setting references based on the current key	
+	{% # Checks to ensure that the image is set to be displayed in the schema settings %}
+	{% # If display is set to "on", then assigns the specific setting references based on the current key	%}
 	{% if display == "on" %}
 		{% assign slide_image = section.settings[image_key] %}
 		{% assign slide_url = section.settings[url_key] %}
@@ -30,9 +32,19 @@
 			{% capture slide %}
 				
 				<div 
-					class="{{ slide_class }}"
+					class="hero-carousel-image-wrapper {{ slide_class }}"
 					style="--image-url:{{ slide_image }}"
 				>
+					{{ slide_image
+					| image_url: width: 3840
+					| image_tag:
+					width: slide_image.width,
+					widths: widths,
+					height: slide_image.height,
+					alt: slide_image.alt,
+					class: "carousel__image",
+					data-testid: data_test_id
+					}}
 					<div class="carousel-content-wrapper {{ wrapper_class }}">
 						<div class="carousel-heading-content {{ heading_class }}">{{ slide_heading }}</div>
 						<a class="hero-button {{ button_class }}" href="{{ slide_url }}" style="--slide-alignment:{{ slide_alignment }};">{{ slide_link_text }}</a>
@@ -102,17 +114,20 @@
 		"type": "text",
 		"id": "heading_1",
 		"label": "Banner Text",
-		"default": "This is my featured image!"
+		"default": "This is my featured image!",
+		"visible_if": "{{ section.settings.image_display_1 == 'on' }}"
 	},
 	{
 		"type": "url",
 		"id": "url_1",
-		"label": "t:settings.link"
+		"label": "t:settings.link",
+		"visible_if": "{{ section.settings.image_display_1 == 'on' }}"
 	},
 	{
 		"type": "text",
 		"id": "link_text_1",
-		"label": "Hyperlink Text"
+		"label": "Hyperlink Text",
+		"visible_if": "{{ section.settings.image_display_1 == 'on' }}"
 	},
 	{
 		"type": "select",
@@ -128,7 +143,8 @@
 				"label": "t:options.horizontal"
 			}
 		],
-		"default": "column"
+		"default": "column",
+		"visible_if": "{{ section.settings.image_display_1 == 'on' }}"
 	},
 	{ 
 		"type": "header",
@@ -161,13 +177,15 @@
 	{
 		"type": "url",
 		"id": "url_2",
-		"label": "t:settings.link"
+		"label": "t:settings.link",
+		"visible_if": "{{ section.settings.image_display_2 == 'on' }}",
 	},
 	{
 		"type": "text",
 		"id": "link_text_2",
 		"label": "Hyperlink Text",
-		"default": "Click Here!"
+		"default": "Click Here!",
+		"visible_if": "{{ section.settings.image_display_2 == 'on' }}",
 	},
 	{
 		"type": "select",
@@ -183,7 +201,8 @@
 				"label": "t:options.horizontal"
 			}
 		],
-		"default": "column"
+		"default": "column",
+		"visible_if": "{{ section.settings.image_display_2 == 'on' }}",
 	},
 	{ 
 		"type": "header",

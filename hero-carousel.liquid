@@ -1,5 +1,61 @@
+{% capture content_wrapper %}
+	<div
+		id="hero-carousel-content-wrapper-{{ section.id }}"
+		class="carousel-content-wrapper"
+	>
+{% endcapture %}
+{% capture content_wrapper_close_tag %}
+	</div>
+{% endcapture %}
+{% # Loop to define all hero slides %}
+{% for i in (1..6) %}
+	{%- liquid
+	# Creates a temporary key to reference the settings in the schema, based on the number of the iteration
+	assign image_key = "image_" | append: i
+	assign display_key = "image_display_" | append: i
+	assign url_key = "url_" | append: i
+	assign link_key = "link_text_" | append: i
+	assign alignment_key = "alignment_" | append: i
+	assign heading_key = "heading_" | append: i
+	
+	# Assigns classes for slides and their wrappers
+	assign slide_class = "hero-carousel-image-" | append: i
+	assign wrapper_class = "carousel-content-wrapper-" | append: i
+	assign button_class = "hero-button-" | append: i
+
+	assign display = section.settings.[display_key]
+	-%}
+	# Checks to ensure that the image is set to be displayed in the schema settings
+	# If display is set to "on", then assigns the specific setting references based on the current key	
+	{% if display == "on" %}
+		{% assign slide_image = section.settings.[image_key] %}
+		{% assign slide_url = section.settings.[url_key] %}
+		{% assign slide_link_text = section.settings.[link_key] %}
+		{% assign slide_alignment = section.settings.[alignment_key] %}
+		{% assign slide_heading = section.settings.[heading_key] %}
+		{% assign slide_delay = section.settings.delay %}
+		{% if slide_image != blank %}
+			{% capture slide %}
+				
+				<div 
+					class="{{ slide_class }}"
+					style="--image-url:{{ slide_image }}"
+				>
+					<div class="carousel-content-wrapper {{ wrapper_class }}">
+						<div class="carousel-content {{ heading_class }}">{{ slide_heading }}</div>
+						<a class="hero-button {{ button_class }}">{{ slide_link_text }}</a>
+					</div>
+				</div>
+			{% endcapture %}
+		{% endif %}
+		{% capture carousel_slides %}{{ carousel_slides }}{{ slide }}{% endcapture %}
+	{% endif %}
+{% endfor %}
+<div class="hero-carousel">
+	{{ carousel_slides }}
+</div>
 {% capture media_slot_1 %}
-	{% if section.settings.image_1 == "on" %}
+	{% if section.settings.image_display_1 == "on" %}
 			{{
 				section.settings.image_1
 				| image_url: width: 3840
@@ -16,7 +72,7 @@
 	{% endif %}
 {% endcapture %}
 {% capture media_slot_2 %}
-	{% if section.settings.image_2 == "on" %}
+	{% if section.settings.image_display_2 == "on" %}
 			{{
 				section.settings.image_2
 				| image_url: width: 3840
@@ -33,7 +89,7 @@
 	{% endif %}
 {% endcapture %}
 {% capture media_slot_3 %}
-	{% if section.settings.image_3 == "on" %}
+	{% if section.settings.image_display_3 == "on" %}
 			{{
 				section.settings.image_3
 				| image_url: width: 3840
@@ -50,7 +106,7 @@
 	{% endif %}
 {% endcapture %}
 {% capture media_slot_4 %}
-	{% if section.settings.image_4 == "on" %}
+	{% if section.settings.image_display_4 == "on" %}
 			{{
 				section.settings.image_4
 				| image_url: width: 3840
@@ -67,7 +123,7 @@
 	{% endif %}
 {% endcapture %}
 {% capture media_slot_5 %}
-	{% if section.settings.image_5 == "on" %}
+	{% if section.settings.image_display_5 == "on" %}
 			{{
 				section.settings.image_5
 				| image_url: width: 3840
@@ -84,7 +140,7 @@
 	{% endif %}
 {% endcapture %}
 {% capture media_slot_6 %}
-	{% if section.settings.image_6 == "on" %}
+	{% if section.settings.image_display_6 == "on" %}
 			{{
 				section.settings.image_6
 				| image_url: width: 3840
@@ -98,6 +154,9 @@
 				fetchpriority: fetch_priority,
 				data-testid: 'hero-carousel-image-6'
 			}}
+		{{ content-wrapper }}
+		<a class="carousel-link" style="--link-position:{{ section.settings.button_height_6 }}">{{ section.settings.link_6 }}</a>
+		{{ content-wrapper-close-tag }}
 	{% endif %}
 {% endcapture %}
 {% capture media %}
@@ -185,6 +244,21 @@
 		"label": "t:options.image"
 		"visible_if": "{{ section.settings.image_display_2 == 'on' }}",
 	},
+	{
+		"type": "url",
+		"id": "url",
+		"label": "t:settings.link"
+	},
+	{
+		"type": "text",
+		"id": "link_text",
+		"label": "Hyperlink Text",
+		"default": "Click Here!"
+	},
+**bookmark**
+	{
+		"type": "text"
+		
 	{ 
 		"type": "header",
 		"content": "Image 3"
